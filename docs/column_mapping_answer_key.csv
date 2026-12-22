@@ -1,0 +1,212 @@
+source,source_field,standard_field,note
+payments,Timestamp,payment_time,Format YYYY/MM/DD HH:MM. No time zone is given.
+payments,From Bank,sender_bank_code,Keep as text: codes such as 010 start with a zero.
+payments,Account (column 3),sender_account,"The header just says ""Account"". pandas also calls this one ""Account""."
+payments,To Bank,receiver_bank_code,Keep as text: codes such as 010 start with a zero.
+payments,Account (column 5),receiver_account,"The header also says ""Account"". pandas renames this one ""Account.1""."
+payments,Amount Received,amount_received,In the receiving currency.
+payments,Receiving Currency,currency_received,"Full name such as US Dollar, not a code such as USD."
+payments,Amount Paid,amount_paid,In the payment currency.
+payments,Payment Currency,currency_paid,"Full name such as US Dollar, not a code such as USD."
+payments,Payment Format,payment_format,"For example Cheque, ACH, Wire."
+payments,Is Laundering,is_laundering,"1 = laundering, 0 = normal. This is the answer label: never use it as an input to an alert rule."
+ofac_sdn,publshInformation/Publish_Date,list_published_date,"Once per file, MM/DD/YYYY. The tag really is spelled ""publsh""."
+ofac_sdn,publshInformation/Record_Count,list_record_count,Once per file.
+ofac_sdn,sdnEntry/uid,list_entry_id,Unique for every entry.
+ofac_sdn,sdnEntry/sdnType,entry_type,"Individual, Entity, Vessel or Aircraft."
+ofac_sdn,sdnEntry/lastName,name_last_or_entity,"Surname for a person, full name for everything else."
+ofac_sdn,sdnEntry/firstName,name_first,People only.
+ofac_sdn,sdnEntry/title,job_position,"REVIEWED: Mostly job roles, such as Member or Director."
+ofac_sdn,sdnEntry/programList/program,sanctions_program,Can repeat: one entry can have several programs.
+ofac_sdn,sdnEntry/remarks,remarks,Free text.
+ofac_sdn,sdnEntry/akaList/aka/uid,alias_id,
+ofac_sdn,sdnEntry/akaList/aka/type,alias_type,"a.k.a., f.k.a. or n.k.a."
+ofac_sdn,sdnEntry/akaList/aka/category,alias_quality,REVIEWED: Strong or weak. Treated as the same idea as UN QUALITY.
+ofac_sdn,sdnEntry/akaList/aka/lastName,alias_last_or_entity,
+ofac_sdn,sdnEntry/akaList/aka/firstName,alias_first,
+ofac_sdn,sdnEntry/addressList/address/uid,address_id,
+ofac_sdn,sdnEntry/addressList/address/address1,address_line_1,
+ofac_sdn,sdnEntry/addressList/address/address2,address_line_2,
+ofac_sdn,sdnEntry/addressList/address/address3,address_line_3,
+ofac_sdn,sdnEntry/addressList/address/city,address_city,
+ofac_sdn,sdnEntry/addressList/address/stateOrProvince,address_state_province,
+ofac_sdn,sdnEntry/addressList/address/postalCode,address_postal_code,Keep as text.
+ofac_sdn,sdnEntry/addressList/address/country,address_country,
+ofac_sdn,sdnEntry/idList/id/uid,identifier_id,
+ofac_sdn,sdnEntry/idList/id/idType,identifier_type,"REVIEWED: Also holds things that are not ID documents, such as Gender and Website."
+ofac_sdn,sdnEntry/idList/id/idNumber,identifier_number,REVIEWED: The meaning depends on idType. Keep as text.
+ofac_sdn,sdnEntry/idList/id/idCountry,identifier_country,
+ofac_sdn,sdnEntry/idList/id/issueDate,identifier_issue_date,
+ofac_sdn,sdnEntry/idList/id/expirationDate,identifier_expiry_date,
+ofac_sdn,sdnEntry/nationalityList/nationality/uid,nationality_id,
+ofac_sdn,sdnEntry/nationalityList/nationality/country,nationality,
+ofac_sdn,sdnEntry/nationalityList/nationality/mainEntry,nationality_is_main,
+ofac_sdn,sdnEntry/citizenshipList/citizenship/uid,citizenship_id,
+ofac_sdn,sdnEntry/citizenshipList/citizenship/country,citizenship,REVIEWED: Kept apart from nationality. Only OFAC has both.
+ofac_sdn,sdnEntry/citizenshipList/citizenship/mainEntry,citizenship_is_main,
+ofac_sdn,sdnEntry/dateOfBirthList/dateOfBirthItem/uid,birth_date_id,
+ofac_sdn,sdnEntry/dateOfBirthList/dateOfBirthItem/dateOfBirth,birth_date,"Keep as text: can be a full date, only a year, or a range."
+ofac_sdn,sdnEntry/dateOfBirthList/dateOfBirthItem/mainEntry,birth_date_is_main,
+ofac_sdn,sdnEntry/placeOfBirthList/placeOfBirthItem/uid,birth_place_id,
+ofac_sdn,sdnEntry/placeOfBirthList/placeOfBirthItem/placeOfBirth,birth_place,"REVIEWED: One text field here, but town and country are separate in the UK and UN lists."
+ofac_sdn,sdnEntry/placeOfBirthList/placeOfBirthItem/mainEntry,birth_place_is_main,
+ofac_sdn,sdnEntry/vesselInfo/callSign,vessel_call_sign,
+ofac_sdn,sdnEntry/vesselInfo/vesselType,vessel_type,
+ofac_sdn,sdnEntry/vesselInfo/vesselFlag,vessel_flag,
+ofac_sdn,sdnEntry/vesselInfo/vesselOwner,vessel_owner,
+ofac_sdn,sdnEntry/vesselInfo/tonnage,vessel_tonnage,"REVIEWED: OFAC lists this apart from gross registered tonnage, but does not define the difference."
+ofac_sdn,sdnEntry/vesselInfo/grossRegisteredTonnage,vessel_gross_tonnage,
+uk_sanctions_list,DateGenerated,list_published_date,"REVIEWED: Once per file, DD/MM/YYYY. This is the file's generated date, used as the publication date."
+uk_sanctions_list,Designation/UniqueID,list_entry_id,Unique for every entry.
+uk_sanctions_list,Designation/OFSIGroupID,ofsi_group_id,ID from the older OFSI list.
+uk_sanctions_list,Designation/UNReferenceNumber,un_reference_number,Matches the UN list's REFERENCE_NUMBER idea. Not filled for every entry.
+uk_sanctions_list,Designation/IndividualEntityShip,entry_type,"Individual, Entity or Ship. OFAC says Vessel where the UK says Ship."
+uk_sanctions_list,Designation/RegimeName,sanctions_program,REVIEWED: A UK regime is treated as the same idea as an OFAC program.
+uk_sanctions_list,Designation/DesignationSource,designation_source,"UK, UN, or both (written as UK|UN)."
+uk_sanctions_list,Designation/DateDesignated,listed_date,DD/MM/YYYY.
+uk_sanctions_list,Designation/LastUpdated,last_updated_date,DD/MM/YYYY.
+uk_sanctions_list,Designation/SanctionsImposed,sanctions_imposed,Text list of measures.
+uk_sanctions_list,Designation/OtherInformation,remarks,
+uk_sanctions_list,Designation/UKStatementofReasons,listing_reason,REVIEWED: Why the UK is imposing sanctions. Kept apart from remarks.
+uk_sanctions_list,Designation/Names/Name/NameType,name_type,"Primary or alias. Spelling varies (Primary Name, Primary name, ALias), so compare in lower case."
+uk_sanctions_list,Designation/Names/Name/AliasStrength,alias_quality,REVIEWED: Treated as the same idea as OFAC category and UN QUALITY.
+uk_sanctions_list,Designation/Names/Name/Name6,name_last_or_entity,"Despite the number, this is the surname or full entity name. Check NameType: it can be an alias."
+uk_sanctions_list,Designation/Names/Name/Name1,name_first,Check NameType: it can be an alias.
+uk_sanctions_list,Designation/Names/Name/Name2,name_middle_1,REVIEWED: Second name. The UK guide says it is not the surname.
+uk_sanctions_list,Designation/Names/Name/Name3,name_middle_2,REVIEWED: Third name. The surname is in Name6.
+uk_sanctions_list,Designation/Names/Name/Name4,name_middle_3,REVIEWED: Fourth name. The surname is in Name6.
+uk_sanctions_list,Designation/Names/Name/Name5,name_middle_4,REVIEWED: Fifth name. The surname is in Name6.
+uk_sanctions_list,Designation/Titles/Title,honorific_title,"REVIEWED: Honorary, religious or professional title, such as Colonel."
+uk_sanctions_list,Designation/IndividualDetails/Individual/Positions/Position,job_position,REVIEWED: Official title or position.
+uk_sanctions_list,Designation/NonLatinNames/NonLatinName/NameNonLatinScript,name_original_script,
+uk_sanctions_list,Designation/NonLatinNames/NonLatinName/NonLatinScriptType,name_script_type,
+uk_sanctions_list,Designation/NonLatinNames/NonLatinName/NonLatinScriptLanguage,name_script_language,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine1,address_line_1,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine2,address_line_2,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine3,address_line_3,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine4,address_line_4,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine5,address_line_5,
+uk_sanctions_list,Designation/Addresses/Address/AddressLine6,address_line_6,"REVIEWED: The UK guide says: normally the town, city, state or region. Not always a city."
+uk_sanctions_list,Designation/Addresses/Address/AddressPostalCode,address_postal_code,Keep as text.
+uk_sanctions_list,Designation/Addresses/Address/AddressCountry,address_country,
+uk_sanctions_list,Designation/PhoneNumbers/PhoneNumber,phone_number,Keep as text.
+uk_sanctions_list,Designation/EmailAddresses/EmailAddress,email_address,
+uk_sanctions_list,Designation/Websites/Website,website,In OFAC this is stored under idType = Website.
+uk_sanctions_list,Designation/IndividualDetails/Individual/DOBs/DOB,birth_date,"Keep as text: some values are like dd/mm/1970, where only the year is known."
+uk_sanctions_list,Designation/IndividualDetails/Individual/BirthDetails/Location/TownOfBirth,birth_city,
+uk_sanctions_list,Designation/IndividualDetails/Individual/BirthDetails/Location/CountryOfBirth,birth_country,
+uk_sanctions_list,Designation/IndividualDetails/Individual/Nationalities/Nationality,nationality,
+uk_sanctions_list,Designation/IndividualDetails/Individual/Genders/Gender,gender,In OFAC this is stored under idType = Gender.
+uk_sanctions_list,Designation/IndividualDetails/Individual/PassportDetails/Passport/PassportNumber,identifier_number,Set identifier_type to Passport. Keep as text.
+uk_sanctions_list,Designation/IndividualDetails/Individual/PassportDetails/Passport/PassportAdditionalInformation,identifier_note,
+uk_sanctions_list,Designation/IndividualDetails/Individual/NationalIdentifierDetails/NationalIdentifier/NationalIdentifierNumber,identifier_number,Set identifier_type to National ID. Keep as text.
+uk_sanctions_list,Designation/IndividualDetails/Individual/NationalIdentifierDetails/NationalIdentifier/NationalIdentifierAdditionalInformation,identifier_note,
+uk_sanctions_list,Designation/EntityDetails/Entity/BusinessRegistrationNumbers/BusinessRegistrationNumber,identifier_number,REVIEWED: Set identifier_type to Business Registration. Keep as text.
+uk_sanctions_list,Designation/EntityDetails/Entity/TypeOfEntities/TypeOfEntity,entity_type,
+uk_sanctions_list,Designation/EntityDetails/Entity/ParentCompanies/ParentCompany,parent_company,
+uk_sanctions_list,Designation/EntityDetails/Entity/Subsidiaries/Subsidiary,subsidiary,
+uk_sanctions_list,Designation/ShipDetails/Ship/IMONumbers/IMONumber,identifier_number,REVIEWED: Set identifier_type to IMO. Keep as text.
+uk_sanctions_list,Designation/ShipDetails/Ship/TypeOfShipDetails/TypeOfShip,vessel_type,
+uk_sanctions_list,Designation/ShipDetails/Ship/CurrentBelievedFlagOfShips/CurrentBelievedFlagOfShip,vessel_flag,
+uk_sanctions_list,Designation/ShipDetails/Ship/PreviousFlags/PreviousFlag,vessel_previous_flag,
+uk_sanctions_list,Designation/ShipDetails/Ship/CurrentOwnerOperators/CurrentOwnerOperator,vessel_owner_or_operator,REVIEWED: The UK guide says: those who own or manage the vessel.
+uk_sanctions_list,Designation/ShipDetails/Ship/PreviousOwnerOperators/PreviousOwnerOperator,vessel_previous_owner_or_operator,Named to match vessel_owner_or_operator.
+uk_sanctions_list,Designation/ShipDetails/Ship/TonnageOfShipDetails/TonnageOfShip,vessel_gross_tonnage,REVIEWED: The UK guide says this is Gross Tonnage (GT).
+uk_sanctions_list,Designation/ShipDetails/Ship/LengthOfShipDetails/LengthOfShip,vessel_length,
+uk_sanctions_list,Designation/ShipDetails/Ship/YearsBuilt/YearBuilt,vessel_year_built,
+uk_sanctions_list,Designation/SanctionsImposedIndicators/ArmsEmbargo,measure_arms_embargo,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/AssetFreeze,measure_asset_freeze,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/CharteringOfShips,measure_chartering_of_ships,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/ClosureOfRepresentativeOffices,measure_closure_of_representative_offices,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/CrewServicingOfShipsAndAircraft,measure_crew_servicing_of_ships_and_aircraft,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/Deflag,measure_deflag,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/DirectorDisqualificationSanction,measure_director_disqualification_sanction,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/PreventionOfBusinessArrangements,measure_prevention_of_business_arrangements,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/PreventionOfCharteringOfShips,measure_prevention_of_chartering_of_ships,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/PreventionOfCharteringOfShipsAndAircraft,measure_prevention_of_chartering_of_ships_and_aircraft,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/ProhibitionOfPortEntry,measure_prohibition_of_port_entry,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/TargetedArmsEmbargo,measure_targeted_arms_embargo,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/TechnicalAssistanceRelatedToAircraft,measure_technical_assistance_related_to_aircraft,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/TravelBan,measure_travel_ban,true or false.
+uk_sanctions_list,Designation/SanctionsImposedIndicators/TrustServicesSanctions,measure_trust_services_sanctions,true or false.
+un_consolidated,CONSOLIDATED_LIST@dateGenerated,list_published_date,"REVIEWED: Once per file, an attribute of the first tag. This is the file's generated date, used as the publication date."
+un_consolidated,INDIVIDUAL (tag name),entry_type,There is no type field: the tag itself says which kind of entry it is.
+un_consolidated,INDIVIDUAL/DATAID,source_record_id,"REVIEWED: Also unique, but REFERENCE_NUMBER was chosen as the entry ID."
+un_consolidated,INDIVIDUAL/REFERENCE_NUMBER,list_entry_id,Unique for every entry. The UK list repeats it as UNReferenceNumber.
+un_consolidated,INDIVIDUAL/VERSIONNUM,record_version,
+un_consolidated,INDIVIDUAL/UN_LIST_TYPE,sanctions_program,REVIEWED: A UN list (such as DRC) is treated as the same idea as an OFAC program.
+un_consolidated,INDIVIDUAL/LIST_TYPE/VALUE,not_mapped,"Always ""UN List"", so it adds nothing."
+un_consolidated,INDIVIDUAL/LISTED_ON,listed_date,"YYYY-MM-DD. 9 of 1,008 values also carry a time zone offset."
+un_consolidated,INDIVIDUAL/LAST_DAY_UPDATED/VALUE,last_updated_date,Can repeat: one value per update.
+un_consolidated,INDIVIDUAL/LAST_REVIEWED_ON/VALUE,last_reviewed_date,
+un_consolidated,INDIVIDUAL/NAME_ORIGINAL_SCRIPT,name_original_script,
+un_consolidated,INDIVIDUAL/COMMENTS1,remarks,
+un_consolidated,INDIVIDUAL/HAS_INTERPOL_LINK,not_mapped,Only says whether INTERPOL_LINK is filled.
+un_consolidated,INDIVIDUAL/INTERPOL_LINK,interpol_link,
+un_consolidated,INDIVIDUAL/SORT_KEY,not_mapped,Always empty in this file.
+un_consolidated,INDIVIDUAL/SORT_KEY_LAST_MOD,not_mapped,Always empty in this file.
+un_consolidated,INDIVIDUAL/FIRST_NAME,name_first,
+un_consolidated,INDIVIDUAL/SECOND_NAME,name_part_2,"REVIEWED: Could be a middle name or the surname. The UN keeps name order, not name type."
+un_consolidated,INDIVIDUAL/THIRD_NAME,name_part_3,REVIEWED: Same reason as SECOND_NAME.
+un_consolidated,INDIVIDUAL/FOURTH_NAME,name_part_4,REVIEWED: Same reason as SECOND_NAME.
+un_consolidated,INDIVIDUAL/TITLE/VALUE,honorific_title,"REVIEWED: A title, such as Dr."
+un_consolidated,INDIVIDUAL/DESIGNATION/VALUE,job_position,"REVIEWED: Here ""designation"" means job or role, not the act of being listed."
+un_consolidated,INDIVIDUAL/GENDER,gender,
+un_consolidated,INDIVIDUAL/NATIONALITY/VALUE,nationality,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/DATE_OF_BIRTH,alias_birth_date,"Belongs to the alias, not the main person."
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/CITY_OF_BIRTH,alias_birth_city,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/COUNTRY_OF_BIRTH,alias_birth_country,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/TYPE_OF_DATE,birth_date_precision,"EXACT, APPROXIMATELY or BETWEEN."
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/DATE,birth_date,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/YEAR,birth_year,REVIEWED: Year only. OFAC and the UK keep year-only values in their birth date field.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/FROM_YEAR,birth_year_from,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/TO_YEAR,birth_year_to,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DATE_OF_BIRTH/NOTE,birth_date_note,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_PLACE_OF_BIRTH/STREET,birth_street,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_PLACE_OF_BIRTH/CITY,birth_city,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_PLACE_OF_BIRTH/STATE_PROVINCE,birth_state_province,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_PLACE_OF_BIRTH/COUNTRY,birth_country,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_PLACE_OF_BIRTH/NOTE,birth_place_note,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/TYPE_OF_DOCUMENT,identifier_type,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/TYPE_OF_DOCUMENT2,identifier_type_detail,REVIEWED: Free text that sometimes repeats TYPE_OF_DOCUMENT.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/NUMBER,identifier_number,Keep as text.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/ISSUING_COUNTRY,identifier_country,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/COUNTRY_OF_ISSUE,identifier_issue_place_country,REVIEWED: The file does not explain how this differs from ISSUING_COUNTRY.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/CITY_OF_ISSUE,identifier_issue_city,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/DATE_OF_ISSUE,identifier_issue_date,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/DATE_OF_EXPIRY,identifier_expiry_date,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_DOCUMENT/NOTE,identifier_note,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/ALIAS_NAME,alias_full_name,"One full name, while OFAC splits the alias into two fields."
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/QUALITY,alias_quality,REVIEWED: Good or Low.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ALIAS/NOTE,alias_note,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/STREET,address_line_1,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/CITY,address_city,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/STATE_PROVINCE,address_state_province,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/ZIP_CODE,address_postal_code,Keep as text.
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/COUNTRY,address_country,
+un_consolidated,INDIVIDUAL/INDIVIDUAL_ADDRESS/NOTE,address_note,
+un_consolidated,ENTITY (tag name),entry_type,There is no type field: the tag itself says which kind of entry it is.
+un_consolidated,ENTITY/DATAID,source_record_id,"REVIEWED: Also unique, but REFERENCE_NUMBER was chosen as the entry ID."
+un_consolidated,ENTITY/REFERENCE_NUMBER,list_entry_id,Unique for every entry. The UK list repeats it as UNReferenceNumber.
+un_consolidated,ENTITY/VERSIONNUM,record_version,
+un_consolidated,ENTITY/UN_LIST_TYPE,sanctions_program,REVIEWED: A UN list (such as DRC) is treated as the same idea as an OFAC program.
+un_consolidated,ENTITY/LIST_TYPE/VALUE,not_mapped,"Always ""UN List"", so it adds nothing."
+un_consolidated,ENTITY/LISTED_ON,listed_date,"YYYY-MM-DD. 9 of 1,008 values also carry a time zone offset."
+un_consolidated,ENTITY/LAST_DAY_UPDATED/VALUE,last_updated_date,Can repeat: one value per update.
+un_consolidated,ENTITY/LAST_REVIEWED_ON/VALUE,last_reviewed_date,
+un_consolidated,ENTITY/NAME_ORIGINAL_SCRIPT,name_original_script,
+un_consolidated,ENTITY/COMMENTS1,remarks,
+un_consolidated,ENTITY/HAS_INTERPOL_LINK,not_mapped,Only says whether INTERPOL_LINK is filled.
+un_consolidated,ENTITY/INTERPOL_LINK,interpol_link,
+un_consolidated,ENTITY/SORT_KEY,not_mapped,Always empty in this file.
+un_consolidated,ENTITY/SORT_KEY_LAST_MOD,not_mapped,Always empty in this file.
+un_consolidated,ENTITY/FIRST_NAME,name_last_or_entity,"Trap: for an entity, FIRST_NAME holds the whole organization name."
+un_consolidated,ENTITY/ENTITY_ALIAS/ALIAS_NAME,alias_full_name,"One full name, while OFAC splits the alias into two fields."
+un_consolidated,ENTITY/ENTITY_ALIAS/QUALITY,alias_type,"REVIEWED: Despite its name, it holds a.k.a. or f.k.a. here, not a quality."
+un_consolidated,ENTITY/ENTITY_ALIAS/NOTE,alias_note,
+un_consolidated,ENTITY/ENTITY_ADDRESS/STREET,address_line_1,
+un_consolidated,ENTITY/ENTITY_ADDRESS/CITY,address_city,
+un_consolidated,ENTITY/ENTITY_ADDRESS/STATE_PROVINCE,address_state_province,
+un_consolidated,ENTITY/ENTITY_ADDRESS/ZIP_CODE,address_postal_code,Keep as text.
+un_consolidated,ENTITY/ENTITY_ADDRESS/COUNTRY,address_country,
+un_consolidated,ENTITY/ENTITY_ADDRESS/NOTE,address_note,

@@ -224,3 +224,6 @@ __marimo__/
 
 # Project data (large files, downloaded by src/download_data.py)
 /data/
+
+# macOS folder settings
+.DS_Store
